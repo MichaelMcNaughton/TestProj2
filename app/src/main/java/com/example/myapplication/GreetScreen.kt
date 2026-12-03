@@ -19,22 +19,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.RectangleShape
 
 
-var bigShotText = FontFamily(
+public var bigShotText = FontFamily(
     Font(R.font.bigshot)
 )
 
 //Allows MainActivity.java to display the ButtonMasher screen.
+
 fun displayGreeting(activity: MainActivity){
     activity.setContent {
-        GreetScreen()
+        GreetScreen(activity)
     }
 }
 
 @Composable
-fun GreetScreen(){
+fun GreetScreen(activity: MainActivity){
     Box(
         modifier = Modifier
             .padding(top = 30.dp)
@@ -49,7 +51,7 @@ fun GreetScreen(){
         )
 
         ElevatedButton(
-            onClick = { },
+            onClick = {activity.openMasher()},
             modifier = Modifier
                 .align(Alignment.Center)
                 .padding(bottom = 120.dp),
@@ -63,18 +65,17 @@ fun GreetScreen(){
         }
 
         ElevatedButton(
-            onClick = { },
+            onClick = {activity.openMasher()},
             modifier = Modifier
                 .align(Alignment.Center)
                 .padding(bottom = 10.dp),
             shape = RoundedCornerShape(8.dp)
         ){
             Text(
-                text = "Sandbox",
+                text = "Button Masher",
                 fontFamily = bigShotText,
                 fontSize = 20.sp
             )
         }
-
     }
 }
